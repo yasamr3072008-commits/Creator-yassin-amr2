@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ماضي وحاضر ومستقبل</title>
+<meta name="claude:search" content="لعبة ألغاز تعاونية لتلات لاعبين بالعربي، كل واحد على موبايله: واحد في الماضي وواحد في الحاضر وواحد في المستقبل. كل لاعب بيشوف حاجة مختلفة ولازم يتكلموا مع بعض ويتبادلوا الأرقام السرية. عشر مستويات صعبة بأجواء غرفة قديمة وورقة تعليمات على شكل رق.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#120d08;--card:#2e2318;--text:#efe3c8;--muted:#c9b896;--acc:#b8862b;--past:#d97706;--now:#38bdf8;--fut:#a78bfa;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3b2a18 0%,#1a120b 55%,#0b0704 100%) fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7))}
+main{width:100%;max-width:440px;padding:18px 16px 28px;text-align:center;position:relative;z-index:1}
+h1{margin:4px 0 8px;font-size:25px;font-family:Georgia,"Times New Roman",serif;color:#f3d9a0;text-shadow:0 2px 0 #000,0 0 18px rgba(217,119,6,.55)}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 10px}
+.card{background:linear-gradient(160deg,#3a2b1d,#261b12);border:2px solid #5a4329;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,220,160,.15),inset 0 0 30px rgba(0,0,0,.45)}
+.big{font-size:60px;line-height:1.2;margin:4px 0;filter:drop-shadow(0 0 14px rgba(255,190,90,.55))}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #6b5230;background:#17100a;color:#f3d9a0;font-size:20px;text-align:center;letter-spacing:4px;box-shadow:inset 0 3px 8px rgba(0,0,0,.75);font-family:Georgia,serif}
+button{padding:13px;border:1px solid #d9a441;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(#a8741f,#7a4f12);color:#fff3d6;text-shadow:0 1px 1px #000;width:100%;margin-top:10px;box-shadow:0 4px 0 #3d2608,0 6px 12px rgba(0,0,0,.5)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #3d2608}
+button:disabled{opacity:.45}
+button.alt{background:#2a2016;border-color:#6b5230;box-shadow:none}
+.roles{display:flex;gap:6px}.roles button{margin-top:0;background:#2a2016;border:2px solid #6b5230;box-shadow:none;font-size:14px;padding:12px 4px}
+.roles button.sel{border-color:#ffd98a;box-shadow:0 0 12px rgba(255,190,90,.6)}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#000}
+.tag.past{background:var(--past)}.tag.now{background:var(--now)}.tag.fut{background:var(--fut)}
+.code{font-size:36px;font-weight:800;letter-spacing:8px;direction:ltr;margin:8px 0;font-family:"Courier New",monospace;color:#ffd98a;text-shadow:0 0 12px rgba(255,170,60,.85),0 2px 0 #000;background:#120c07;border:1px solid #5a4329;border-radius:6px;padding:8px;box-shadow:inset 0 0 18px #000}
+.err{color:#ff7a7a;font-weight:700;min-height:22px;margin-top:6px}
+.chat{font-size:14px;text-align:right;line-height:1.9}.chat b{color:#ffd98a}
+.row{display:flex;gap:8px}.row button{width:90px;margin-top:0}
+.paper{text-align:right;color:#4a3512;background:radial-gradient(ellipse at 20% 10%,#f7ebc6,#e8d4a0 60%,#d9bd82);padding:24px 20px 20px;margin:4px 4px 18px;transform:rotate(-1deg);box-shadow:inset 0 0 40px rgba(120,80,20,.4);clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 2%,30% 0,38% 2%,47% 0,55% 2%,63% 0,72% 2%,80% 0,88% 2%,95% 0,100% 3%,98% 20%,100% 38%,98% 55%,100% 72%,98% 88%,100% 97%,95% 100%,88% 98%,80% 100%,70% 98%,60% 100%,50% 98%,40% 100%,30% 98%,20% 100%,10% 98%,4% 100%,0 97%,2% 80%,0 62%,2% 45%,0 28%,2% 12%);font-family:Georgia,"Times New Roman",serif}
+.paper h2{margin:0 0 8px;font-size:22px;text-align:center;color:#6b3f0a}
+.paper ol{margin:0;padding:0 20px 0 0;line-height:1.9;font-size:15px}
+.paper p{margin:0 0 8px;font-size:14px;line-height:1.8}
+.paper .n{margin-top:10px;font-size:13px;border-top:1px dashed #8a6a2e;padding-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>⏳ ماضي وحاضر ومستقبل</h1>
+<div id="app"></div>
+</main>
+<script>
+(function(){
+var LV=[
+{act:"ازرع البذرة",i1:"🌱",i2:"🌳",past:"أرض فاضية وفيه بذرة معاك",now:"شجرة كبرت من بذرة اتزرعت زمان",len:3},
+{act:"ادفن الجرة",i1:"🏺",i2:"⛏️",past:"حفرة فاضية وجرة قديمة معاك",now:"حفرة أثرية ظهرت في الأرض",len:4},
+{act:"اشعل الشمعة",i1:"🕯️",i2:"🔥",past:"مشعل مطفي وشمعة في إيدك",now:"نار قديمة لسه مولعة على الحيطة",len:5},
+{act:"املا القنديل بالزيت",i1:"🛢️",i2:"🏮",past:"قنديل فاضي وزيت جنبه",now:"قنديل منور لوحده في الركن",len:4},
+{act:"ارسم الخريطة",i1:"🗺️",i2:"🧭",past:"ورقة بيضا وحبر قدامك",now:"خريطة قديمة ظهرت على الحيطة",len:5},
+{act:"رمّم الساعة",i1:"🔧",i2:"🕰️",past:"ساعة مكسورة وعدة صيانة",now:"ساعة عتيقة بتدق من تاني",len:5},
+{act:"شيل القماش عن المرآة",i1:"🪞",i2:"🔮",past:"مرآة مغطية بقماش تقيل",now:"كرة بلورية بتلمع في العتمة",len:6},
+{act:"اطلق الحمامة",i1:"🕊️",i2:"✉️",past:"حمامة زاجلة ومعاها رسالة",now:"رسالة قديمة وصلت من زمان",len:6},
+{act:"عدّل الميزان",i1:"⚖️",i2:"👑",past:"ميزان مايل وجنبه تاج",now:"تاج لقيته على المنصة",len:7},
+{act:"اضغط مفتاح الزمن",i1:"💎",i2:"🌌",past:"جوهرة الزمن قدامك",now:"بوابة الزمن اتفتحت في السما",len:7}];
+var R={past:["🕰️","الماضي"],now:["⏳","الحاضر"],fut:["🔮","المستقبل"]};
+var MK={past:"msgPast",now:"msgNow",fut:"msgFut"};
+var $=function(i){return document.getElementById(i)};
+var app=$("app"),role="",S=null,lastKey="";
+function gen(n){var s="";for(var i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s}
+function fresh(l,m){var n=LV[l]?LV[l].len:3;m=m||{};return{level:l,acted:false,chestOpen:false,futOpen:false,codeA:gen(n),codeB:gen(n),codeC:gen(n),msgPast:m.msgPast||"",msgNow:m.msgNow||"",msgFut:m.msgFut||"",strikes:0}}
+var TP="tt-"+((decodeURIComponent(location.hash.slice(1))||"main").replace(/[^a-zA-Z0-9_-]/g,"")||"main")+"-k4v9x2q7",TU="https://ntfy.sh/"+TP;
+function pub(o){o.v=((S&&S.v)||0)+1;fetch(TU,{method:"POST",body:JSON.stringify(o)}).catch(function(){})}
+function upd(p){pub(Object.assign({},S,p))}
+function got(m){if(m.event!=="message")return;try{var o=JSON.parse(m.message);if(o&&typeof o.level==="number"){S=o;if($("pn"))paint()}}catch(e){}}
+function lobby(){
+var r="";
+app.innerHTML='<div class="paper"><h2>📜 طريقة اللعب</h2><p>لعبة ألغاز لتلات لاعبين، كل واحد من موبايله. واحد في الماضي وواحد في الحاضر وواحد في المستقبل، وكل واحد بيشوف حاجة مختلفة.</p><ol><li>كل واحد يختار زمن مختلف عن التانيين.</li><li>الماضي يعمل الحركة الأولى.</li><li>الحاضر يشوف الأثر ويلاقي رقم، ويقوله للماضي.</li><li>الماضي يفتح القفل ويطلع له رمز، ويقوله للمستقبل.</li><li>المستقبل يكتب الرمز ويطلع له رمز أخير، ويقوله للحاضر.</li><li>الحاضر يفتح الباب وتكملوا للمستوى اللي بعده.</li></ol><div class="n">10 مستويات والأرقام بتطول. الرقم بيختفي بعد 6 ثواني ولكم مرتين تشوفوه تاني، ولو غلطتوا 3 مرات اللغز بيتغيّر من الأول! كلموا بعض صوت، ده أسهل بكتير. 🗝️</div></div>'+
+'<div class="card"><p class="sub" style="margin-bottom:8px">اختار زمنك</p><div class="roles"><button data-r="past">🕰️ الماضي</button><button data-r="now">⏳ الحاضر</button><button data-r="fut">🔮 المستقبل</button></div><button id="go">ادخل</button><div class="err" id="er"></div></div>';
+app.querySelectorAll(".roles button").forEach(function(b){b.onclick=function(){r=b.dataset.r;app.querySelectorAll(".roles button").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}});
+$("go").onclick=function(){if(!r){$("er").textContent="اختار زمنك الأول";return}role=r;join()}}
+function join(){
+app.innerHTML='<p class="sub">بندخل الغرفة...</p>';
+fetch(TU+"/json?poll=1&since=all").then(function(r){return r.text()}).then(function(tx){
+var last=null,lastId=null;
+tx.split("\n").forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event==="message"){lastId=m.id;var o=JSON.parse(m.message);if(o&&typeof o.level==="number")last=o}}catch(e){}});
+S=last;build();
+if(!S){pub(fresh(0))}else paint();
+var es=new EventSource(TU+"/sse?since="+(lastId||"all"));
+es.addEventListener("message",function(e){try{got(JSON.parse(e.data))}catch(x){}})
+}).catch(function(e){app.innerHTML='<p class="sub">مفيش نت أو الخدمة مشغولة، جرب تاني.</p><div class="sub" id="ed" style="direction:ltr;font-size:12px"></div><button id="b">رجوع</button>';$("ed").textContent=String(e&&e.message||e);$("b").onclick=lobby})}
+function build(){
+app.innerHTML='<div id="hd" class="sub"></div><div id="pn"></div>'+
+'<div class="card"><div class="chat"><div><b>الماضي:</b> <span id="m1"></span></div><div><b>الحاضر:</b> <span id="m2"></span></div><div><b>المستقبل:</b> <span id="m3"></span></div></div>'+
+'<div class="row" style="margin-top:10px"><input id="ci" maxlength="60" style="font-size:15px;letter-spacing:0" placeholder="ابعت رسالة"><button id="cs">ابعت</button></div></div>';
+$("cs").onclick=function(){var v=$("ci").value.trim();if(!v)return;var u={};u[MK[role]]=v;upd(u);$("ci").value=""}}
+function wrong(){var s=(S.strikes||0)+1;if(s>=3){pub(fresh(S.level,S))}else upd({strikes:s})}
+function hideCode(el,code){var left=2,tm;var b=document.createElement("button");b.className="alt";function show(ms){el.textContent=code;clearTimeout(tm);tm=setTimeout(function(){el.textContent="• ".repeat(code.length).trim();b.textContent="👁️ اظهر تاني ("+left+")";b.disabled=left<1},ms)}b.onclick=function(){if(left<1)return;left--;show(4000)};el.parentNode.appendChild(b);show(6000)}
+function info(ic,tx,code){var d=document.createElement("div");d.className="card";var a=document.createElement("div");a.className="big";a.textContent=ic;var p=document.createElement("p");p.className="sub";p.textContent=tx;d.append(a,p);$("pn").appendChild(d);if(code){var c=document.createElement("div");c.className="code";d.appendChild(c);hideCode(c,code)}return d}
+function pad(tx,code,ok){var d=document.createElement("div");d.className="card";var p=document.createElement("p");p.className="sub";p.textContent=tx;var i=document.createElement("input");i.inputMode="numeric";i.placeholder="الرقم";var b=document.createElement("button");b.textContent="جرّب";b.onclick=function(){if(i.value.trim()===code){ok()}else wrong()};d.append(p,i,b);$("pn").appendChild(d)}
+function paint(){
+if(!$("pn"))return;
+$("m1").textContent=S.msgPast||"-";$("m2").textContent=S.msgNow||"-";$("m3").textContent=S.msgFut||"-";
+var key=[S.level,S.acted,S.chestOpen,S.futOpen,S.strikes||0].join();
+if(key===lastKey)return;lastKey=key;
+$("hd").innerHTML='<span class="tag '+role+'">'+R[role][0]+' انت في '+R[role][1]+'</span>';
+var hd=document.createElement("div");hd.style.marginTop="8px";hd.textContent="المستوى "+Math.min(S.level+1,10)+" من 10 · أخطاء: "+(S.strikes||0)+"/3 ❌";$("hd").appendChild(hd);
+$("pn").innerHTML="";
+if(S.level>=LV.length){var w=info("🎉","كسبتوا! حليتوا كل الألغاز مع بعض.");var rb=document.createElement("button");rb.textContent="العب تاني";rb.onclick=function(){pub(fresh(0))};w.appendChild(rb);return}
+var L=LV[S.level],nx=function(){pub(fresh(S.level+1,S))};
+if(role==="past"){
+if(!S.acted){var d=info(L.i1,L.past);var b=document.createElement("button");b.textContent=L.act;b.onclick=function(){upd({acted:true})};d.appendChild(b)}
+else if(!S.chestOpen){pad("فيه قفل مقفول. صاحبك في الحاضر شاف رقم، اسأله عنه واكتبه هنا.",S.codeA,function(){upd({chestOpen:true})})}
+else{info("✨","اتفتح! الرمز ده لصاحبك في المستقبل، قوله عليه:",S.codeB)}}
+else if(role==="now"){
+if(!S.acted){info("🌫️","مفيش حاجة هنا لسه. الماضي لازم يعمل حاجة الأول. كلموا بعض!")}
+else{info(L.i2,L.now+". فيه رقم محفور، قوله للماضي:",S.codeA);
+if(!S.futOpen){info("🚪","الباب مقفول. استنى رمز من المستقبل.")}else{pad("افتح الباب بالرمز اللي المستقبل هيقولهولك.",S.codeC,nx)}}}
+else{
+if(!S.chestOpen){info("🌫️","ضباب كتير... استنى الماضي والحاضر يخلصوا الأول.")}
+else if(!S.futOpen){pad("جهاز غريب قدامك. الماضي هيديك رمز، اكتبه هنا.",S.codeB,function(){upd({futOpen:true})})}
+else{info("🔮","اشتغل! الرمز الأخير ده للحاضر، قوله عليه:",S.codeC)}}}
+lobby();
+})();
+</script>
+</body>
+</html>
