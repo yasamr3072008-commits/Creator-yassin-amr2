@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لغز الجريمة</title>
+<meta name="claude:search" content="لعبة لغز جريمة تعاونية بالعربي لاعب واحد أو اتنين أو تلاتة. كل محقق معاه أدلة مختلفة عن مين كان في أنهي مكان ومين كان ماسك أنهي سلاح، ولازم يجمعوا الأدلة ويستنتجوا القاتل. خمس قضايا صعبة بأجواء غرفة تحقيق قديمة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#120d08;--card:#2e2318;--text:#efe3c8;--muted:#c9b896;--acc:#b8862b;--past:#d97706;--now:#38bdf8;--fut:#a78bfa;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3b2a18 0%,#1a120b 55%,#0b0704 100%) fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7))}
+main{width:100%;max-width:440px;padding:18px 16px 28px;text-align:center;position:relative;z-index:1}
+h1{margin:4px 0 8px;font-size:25px;font-family:Georgia,"Times New Roman",serif;color:#f3d9a0;text-shadow:0 2px 0 #000,0 0 18px rgba(217,119,6,.55)}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 10px}
+.card{background:linear-gradient(160deg,#3a2b1d,#261b12);border:2px solid #5a4329;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,220,160,.15),inset 0 0 30px rgba(0,0,0,.45)}
+.big{font-size:60px;line-height:1.2;margin:4px 0;filter:drop-shadow(0 0 14px rgba(255,190,90,.55))}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #6b5230;background:#17100a;color:#f3d9a0;font-size:20px;text-align:center;letter-spacing:4px;box-shadow:inset 0 3px 8px rgba(0,0,0,.75);font-family:Georgia,serif}
+button{padding:13px;border:1px solid #d9a441;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(#a8741f,#7a4f12);color:#fff3d6;text-shadow:0 1px 1px #000;width:100%;margin-top:10px;box-shadow:0 4px 0 #3d2608,0 6px 12px rgba(0,0,0,.5)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #3d2608}
+button:disabled{opacity:.45}
+button.alt{background:#2a2016;border-color:#6b5230;box-shadow:none}
+.roles{display:flex;gap:6px}.roles button{margin-top:0;background:#2a2016;border:2px solid #6b5230;box-shadow:none;font-size:14px;padding:12px 4px}
+.roles button.sel{border-color:#ffd98a;box-shadow:0 0 12px rgba(255,190,90,.6)}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#000}
+.tag.past{background:var(--past)}.tag.now{background:var(--now)}.tag.fut{background:var(--fut)}
+.code{font-size:36px;font-weight:800;letter-spacing:8px;direction:ltr;margin:8px 0;font-family:"Courier New",monospace;color:#ffd98a;text-shadow:0 0 12px rgba(255,170,60,.85),0 2px 0 #000;background:#120c07;border:1px solid #5a4329;border-radius:6px;padding:8px;box-shadow:inset 0 0 18px #000}
+.err{color:#ff7a7a;font-weight:700;min-height:22px;margin-top:6px}
+.chat{font-size:14px;text-align:right;line-height:1.9}.chat b{color:#ffd98a}
+.row{display:flex;gap:8px}.row button{width:90px;margin-top:0}
+.paper{text-align:right;color:#4a3512;background:radial-gradient(ellipse at 20% 10%,#f7ebc6,#e8d4a0 60%,#d9bd82);padding:24px 20px 20px;margin:4px 4px 18px;transform:rotate(-1deg);box-shadow:inset 0 0 40px rgba(120,80,20,.4);clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 2%,30% 0,38% 2%,47% 0,55% 2%,63% 0,72% 2%,80% 0,88% 2%,95% 0,100% 3%,98% 20%,100% 38%,98% 55%,100% 72%,98% 88%,100% 97%,95% 100%,88% 98%,80% 100%,70% 98%,60% 100%,50% 98%,40% 100%,30% 98%,20% 100%,10% 98%,4% 100%,0 97%,2% 80%,0 62%,2% 45%,0 28%,2% 12%);font-family:Georgia,"Times New Roman",serif}
+.paper h2{margin:0 0 8px;font-size:22px;text-align:center;color:#6b3f0a}
+.paper ol{margin:0;padding:0 20px 0 0;line-height:1.9;font-size:15px}
+.paper p{margin:0 0 8px;font-size:14px;line-height:1.8}
+.paper .n{margin-top:10px;font-size:13px;border-top:1px dashed #8a6a2e;padding-top:8px}
+.cl{background:#1a120b;border:1px solid #5a4329;border-radius:8px;padding:10px;margin:6px 0;text-align:right;font-size:15px;line-height:1.7}
+.sr{display:flex;gap:8px;margin:6px 0}.sr button{margin-top:0}.sr .nm{flex:1;text-align:right}.sr .nm.x{text-decoration:line-through;opacity:.45}.sr .ac{width:96px}
+h3{margin:0 0 8px;color:#f3d9a0}
+</style>
+</head>
+<body>
+<main>
+<h1>🕵️ لغز الجريمة</h1>
+<div id="app"></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+
+var NAMES=["كريم","منى","هشام","ليلى","عادل","سلمى"],ROOMS=["المكتبة","المطبخ","الحديقة","البدروم","الصالون","الجراج"],WEAP=["الخنجر","المسدس","الحبل","السم","الشمعدان","مفتاح الربط"];
+var SZ=[5,5,6,6,6,6],MINC=[10,11,15,16,17,18],TY=[1,3,4,5,6,7,8];
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function perms(n){var o=[];(function g(a,u){if(a.length==n){o.push(a.slice());return}for(var i=0;i<n;i++)if(!u[i]){u[i]=1;a.push(i);g(a,u);a.pop();u[i]=0}})([],[]);return o}
+function ev(c,A,B){switch(c.t){case 0:return A[c.s]==c.r;case 1:return A[c.s]!=c.r;case 2:return B[c.s]==c.w;case 3:return B[c.s]!=c.w;case 4:case 5:var x=A.indexOf(c.r);return c.t==4?B[x]==c.w:B[x]!=c.w;case 6:return A[c.s]==c.r||A[c.s]==c.r2;case 7:return B[c.s]==c.w||B[c.s]==c.w2;default:return A[c.s]!=c.r&&A[c.s2]!=c.r}}
+function makeCase(level,seed){
+var n=SZ[level],g=rng(seed+level*7919),ri=function(m){return Math.floor(g()*m)};
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function idn(){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+var names=shuf(NAMES.slice()).slice(0,n),rooms=shuf(ROOMS.slice()).slice(0,n),wp=shuf(WEAP.slice()).slice(0,n);
+var P=perms(n),PL=P.length,Rs=ri(n),Ws=ri(n),k=ri(n);
+function mk(v){var a=shuf(idn()),p=a.indexOf(v),t=a[k];a[p]=t;a[k]=v;return a}
+var tr=mk(Rs),tw=mk(Ws);
+var xi=P.map(function(p){return p.indexOf(Rs)}),base=[];
+for(var i=0;i<PL;i++){var x=xi[i];for(var j=0;j<PL;j++)if(P[j][x]===Ws)base.push(i*PL+j)}
+function flt(l,c){return l.filter(function(v){return ev(c,P[(v/PL)|0],P[v%PL])})}
+function nk(l){var s={},c=0;l.forEach(function(v){var x=xi[(v/PL)|0];if(!s[x]){s[x]=1;c++}});return c}
+var cur=base,clues=[],t;
+while(nk(cur)>1&&clues.length<90){for(t=0;t<150;t++){var c={t:TY[ri(7)],s:ri(n),s2:ri(n),r:ri(n),r2:ri(n),w:ri(n),w2:ri(n)};if(c.s==c.s2||c.r==c.r2||c.w==c.w2)continue;if(!ev(c,tr,tw))continue;if((c.t==4||c.t==5)&&c.r==Rs)continue;var nl=flt(cur,c);if(nl.length<cur.length&&(t>60||nl.length>=cur.length*0.6)){cur=nl;clues.push(c);break}}if(t>=150)break}
+var keep=clues.slice();
+shuf(clues.map(function(c,i){return i})).forEach(function(i){var c=clues[i],test=keep.filter(function(q){return q!==c}),l=base;test.forEach(function(q){l=flt(l,q)});if(nk(l)===1&&test.length>=MINC[level])keep=test});
+var fl=base;keep.forEach(function(q){fl=flt(fl,q)});return{n:n,names:names,rooms:rooms,wp:wp,Rs:Rs,Ws:Ws,killer:k,ok:nk(fl)===1,clues:shuf(keep)}}
+
+var TITLES=["جريمة في الفيلا","اختفاء في الفندق","سرقة وقتل في المتحف","الليلة الأخيرة في القصر","شبكة الخيانة","القضية المستحيلة"],TL=[420,420,540,540,600,600];
+var R={past:["📁","ملف الشهود"],now:["🔬","المعمل"],fut:["📹","الكاميرات"]};
+var MK={past:"msgPast",now:"msgNow",fut:"msgFut"};
+var app=$("app"),role="",S=null,lastKey="",CK={},X={},MODE=3,CAN=["past"];
+var TP="cr-"+((decodeURIComponent(location.hash.slice(1))||"main").replace(/[^a-zA-Z0-9_-]/g,"")||"main")+"-k4v9x2q7",TU="https://ntfy.sh/"+TP;
+function fresh(l,m){m=m||{};return{level:l,seed:Math.floor(Math.random()*1e9),strikes:0,t0:Date.now(),msgPast:m.msgPast||"",msgNow:m.msgNow||"",msgFut:m.msgFut||""}}
+function pub(o){o.v=((S&&S.v)||0)+1;S=o;if($("pn"))paint();if(MODE==1)return;fetch(TU,{method:"POST",body:JSON.stringify(o)}).catch(function(){})}
+function upd(p){pub(Object.assign({},S,p))}
+function got(m){if(m.event!=="message")return;try{var o=JSON.parse(m.message);if(o&&typeof o.level==="number"&&typeof o.seed==="number"&&(!S||o.v>=S.v)){S=o;if($("pn"))paint()}}catch(e){}}
+function start(r,m){MODE=m;CAN=m==1?["past","now","fut"]:r==="duo"?["now","fut"]:[r];role=CAN[0];if(m==1){S=fresh(0);build();paint();return}TU="https://ntfy.sh/"+TP+"-m"+m;join()}
+function lobby(){
+app.innerHTML='<div class="paper"><h2>📜 ملف القضية</h2><p>لغز جريمة تلعبوه لوحدك أو اتنين أو تلاتة. كل محقق معاه أدلة مختلفة، ولازم تجمعوها عشان تعرفوا القاتل.</p><ol><li>اختاروا عدد اللاعبين وكل واحد يختار دوره.</li><li>الجريمة حصلت في مكان معين بسلاح معين. القاتل هو اللي كان في المكان ده وماسك السلاح ده.</li><li>كل واحد معاه أدلة عن مين كان فين ومين كان ماسك إيه. كلموا بعض وقارنوا.</li><li>دوس على اسم المشتبه عشان تشطبه لما تستبعده.</li><li>لما تتأكدوا دوسوا "اتهم" مرتين. اتهامين غلط أو الوقت يخلص والقضية بتتغير!</li></ol><div class="n">6 قضايا مستوى صعب جدًا: فيه أدلة ملتفة زي "كان في كذا أو كذا"، وعلى كل قضية عداد وقت. 🔎</div></div><div class="card" id="pick"></div>';
+var mode=0,r="";
+function step1(){$("pick").innerHTML='<p class="sub" style="margin-bottom:8px">كام لاعب هتلعبوا؟</p><div class="roles"><button data-m="1">👤 واحد</button><button data-m="2">👥 اتنين</button><button data-m="3">👨‍👩‍👦 تلاتة</button></div>';
+$("pick").querySelectorAll("button").forEach(function(b){b.onclick=function(){mode=+b.dataset.m;step2()}})}
+function step2(){
+var h='<p class="sub" style="margin-bottom:8px">'+(mode==1?"هتلعب كل الأدوار لوحدك وتبدّل بينهم":"اختار دورك")+'</p>';
+if(mode==2)h+='<div class="roles"><button data-r="past">📁 ملف الشهود</button><button data-r="duo">🔬📹 المعمل والكاميرات</button></div>';
+if(mode==3)h+='<div class="roles"><button data-r="past">📁 الشهود</button><button data-r="now">🔬 المعمل</button><button data-r="fut">📹 الكاميرات</button></div>';
+h+='<button id="go">ادخل</button><button class="alt" id="bk">رجوع</button><div class="err" id="er"></div>';
+$("pick").innerHTML=h;r=mode==1?"solo":"";
+$("pick").querySelectorAll(".roles button").forEach(function(b){b.onclick=function(){r=b.dataset.r;$("pick").querySelectorAll(".roles button").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}});
+$("bk").onclick=step1;
+$("go").onclick=function(){if(!r){$("er").textContent="اختار دورك الأول";return}start(r,mode)}}
+step1()}
+function join(){
+app.innerHTML='<p class="sub">بندخل الغرفة...</p>';
+fetch(TU+"/json?poll=1&since=all").then(function(r){return r.text()}).then(function(tx){
+var last=null,lastId=null;
+tx.split("\n").forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.event==="message"){lastId=m.id;var o=JSON.parse(m.message);if(o&&typeof o.level==="number"&&typeof o.seed==="number")last=o}}catch(e){}});
+S=last;build();
+if(!S){pub(fresh(0))}else paint();
+var cur=lastId;setInterval(function(){fetch(TU+"/json?poll=1&since="+(cur||"all")).then(function(r){return r.text()}).then(function(tx){tx.split("\n").forEach(function(l){if(!l)return;try{var m=JSON.parse(l);if(m.id)cur=m.id;got(m)}catch(e){}})}).catch(function(){})},2000)
+}).catch(function(e){app.innerHTML='<p class="sub">مفيش نت أو الخدمة مشغولة، جرب تاني.</p><div class="sub" id="ed" style="direction:ltr;font-size:12px"></div><button id="b">رجوع</button>';$("ed").textContent=String(e&&e.message||e);$("b").onclick=lobby})}
+function build(){
+app.innerHTML='<div id="hd" class="sub"></div><div id="pn"></div>'+
+'<div class="card"><div class="chat"><div><b>الشهود:</b> <span id="m1"></span></div><div><b>المعمل:</b> <span id="m2"></span></div><div><b>الكاميرات:</b> <span id="m3"></span></div></div>'+
+'<div class="row" style="margin-top:10px"><input id="ci" maxlength="60" style="font-size:15px;letter-spacing:0" placeholder="ابعت رسالة"><button id="cs">ابعت</button></div></div>';
+$("cs").onclick=function(){var v=$("ci").value.trim();if(!v)return;var u={};u[MK[role]]=v;upd(u);$("ci").value=""}}
+var expired=0;function tick(){var e=$("tm");if(!e||!S)return;if(S.level>=SZ.length||!S.t0){e.textContent="";return}var l=Math.ceil((S.t0+TL[S.level]*1000-Date.now())/1000);if(l<=0){e.textContent="⏰ انتهى الوقت!";if(expired!==S.seed){expired=S.seed;pub(fresh(S.level,S))}return}e.textContent="⏱️ "+Math.floor(l/60)+":"+("0"+l%60).slice(-2);e.style.color=l<60?"#ff7a7a":"#ffd98a"}setInterval(tick,1000);
+function wrong(){var s=(S.strikes||0)+1;if(s>=2){pub(fresh(S.level,S))}else upd({strikes:s})}
+function getCase(){var k=S.level+"_"+S.seed;if(CK.k!==k){CK.v=makeCase(S.level,S.seed);CK.k=k}return CK.v}
+function ct(c,K){var s=K.names[c.s],r=K.rooms[c.r],w=K.wp[c.w];return[s+" كان في "+r,s+" مكانش في "+r,s+" كان ماسك "+w,s+" مكانش ماسك "+w,"اللي كان في "+r+" كان ماسك "+w,"اللي كان في "+r+" مكانش ماسك "+w,0,0][c.t]||(c.t==6?s+" كان في "+r+" أو "+K.rooms[c.r2]:c.t==7?s+" كان ماسك "+w+" أو "+K.wp[c.w2]:"لا "+s+" ولا "+K.names[c.s2]+" كانوا في "+r)}
+function C(h){var d=document.createElement("div");d.className="card";d.innerHTML=h;$("pn").appendChild(d);return d}
+function paint(){
+if(!$("pn"))return;
+$("m1").textContent=S.msgPast||"-";$("m2").textContent=S.msgNow||"-";$("m3").textContent=S.msgFut||"-";
+var key=[role,S.level,S.seed,S.strikes||0].join();
+if(key===lastKey)return;lastKey=key;
+$("hd").innerHTML='<span class="tag '+role+'">'+R[role][0]+' '+R[role][1]+'</span>';
+var hd=document.createElement("div");hd.style.marginTop="8px";hd.textContent="القضية "+Math.min(S.level+1,6)+" من 6 · اتهامات غلط: "+(S.strikes||0)+"/2 ❌";$("hd").appendChild(hd);var tm=document.createElement("div");tm.id="tm";tm.style.cssText="margin-top:6px;font-weight:700;color:#ffd98a";$("hd").appendChild(tm);tick();
+if(CAN.length>1){var sw=document.createElement("div");sw.className="roles";sw.style.marginTop="8px";CAN.forEach(function(x){var b=document.createElement("button");b.textContent=R[x][0]+" "+R[x][1];if(x===role)b.className="sel";b.onclick=function(){role=x;paint()};sw.appendChild(b)});$("hd").appendChild(sw)}
+$("pn").innerHTML="";
+if(S.level>=SZ.length){var w=C('<div class="big">🏆</div><h3>اتحلت كل القضايا!</h3><p class="sub">انتم محققين أسطورة.</p>');var rb=document.createElement("button");rb.textContent="العب تاني";rb.onclick=function(){pub(fresh(0,S))};w.appendChild(rb);return}
+var ck=S.level+"_"+S.seed;
+if(CK.k!==ck){$("pn").innerHTML='<p class="sub">بنجهّز القضية...</p>';setTimeout(function(){if(lastKey!==key)return;getCase();draw()},60)}else draw()}
+function draw(){
+$("pn").innerHTML="";
+var K=getCase(),ri=["past","now","fut"].indexOf(role),ck=S.level+"_"+S.seed;
+C('<div class="big">🕵️</div><h3>'+TITLES[S.level]+'</h3><p class="sub">مكان الجريمة: <b>'+K.rooms[K.Rs]+'</b><br>السلاح: <b>'+K.wp[K.Ws]+'</b><br>القاتل هو اللي كان في المكان ده وماسك السلاح ده.</p>');
+var mine=K.clues.filter(function(c,i){return i%3===ri});
+C('<h3>'+R[role][0]+' '+R[role][1]+'</h3>'+(mine.length?mine.map(function(c){return'<div class="cl">'+ct(c,K)+'</div>'}).join(""):'<p class="sub">مفيش أدلة معاك. اسأل زمايلك.</p>'));
+var d=C('<h3>المشتبه فيهم</h3><p class="sub">دوس على الاسم تشطبه. اتهم لما تتأكد.</p>');
+K.names.forEach(function(nm,i){
+var row=document.createElement("div");row.className="sr";
+var b1=document.createElement("button");b1.className="alt nm"+(X[ck+nm]?" x":"");b1.textContent=nm;b1.onclick=function(){X[ck+nm]=!X[ck+nm];b1.classList.toggle("x")};
+var b2=document.createElement("button");b2.className="ac";b2.textContent="اتهم";var armed=false;
+b2.onclick=function(){if(!armed){armed=true;b2.textContent="متأكد؟";setTimeout(function(){armed=false;b2.textContent="اتهم"},3000)}else{if(i===K.killer){pub(fresh(S.level+1,S))}else wrong()}};
+row.append(b1,b2);d.appendChild(row)})}
+lobby();
+})();
+</script>
+</body>
+</html>
